@@ -60,8 +60,10 @@ if ($Action -eq 'Restore') {
         exit 0
     }
     $manifest = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $restoredUserDir = $userDir
     if ($manifest.user_dir) {
-        $target = Join-Path ([string]$manifest.user_dir) 'default.custom.yaml'
+        $restoredUserDir = [string]$manifest.user_dir
+        $target = Join-Path $restoredUserDir 'default.custom.yaml'
     }
     if ($manifest.had_default_custom) {
         if (Test-Path -LiteralPath $defaultBackup -PathType Leaf) {
@@ -69,6 +71,12 @@ if ($Action -eq 'Restore') {
         }
     } else {
         Remove-Item -LiteralPath $target -Force -ErrorAction SilentlyContinue
+    }
+    $buildDir = Join-Path $restoredUserDir 'build'
+    if (Test-Path -LiteralPath $buildDir -PathType Container) {
+        Get-ChildItem -LiteralPath $buildDir -File -Filter 'jianyi.*' -ErrorAction SilentlyContinue |
+            Remove-Item -Force -ErrorAction SilentlyContinue
+        Remove-Item -LiteralPath (Join-Path $buildDir 'default.yaml') -Force -ErrorAction SilentlyContinue
     }
     Remove-Item -LiteralPath $manifestPath -Force -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $defaultBackup -Force -ErrorAction SilentlyContinue

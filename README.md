@@ -1,4 +1,4 @@
-# 简易码（Weasel 0.18.0 修改版）
+﻿# 简易码（Weasel 0.18.0 修改版）
 
 本仓库是 [rime/weasel](https://github.com/rime/weasel) `0.18.0` 的 GPLv3 修改版，
 保留 Rime 引擎、TSF 注册标识和内部可执行文件名，只做面向“简易码”的最小品牌修改。

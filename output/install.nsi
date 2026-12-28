@@ -1,4 +1,4 @@
-; weasel installation script
+﻿; weasel installation script
 !include FileFunc.nsh
 !include LogicLib.nsh
 !include MUI2.nsh
@@ -25,7 +25,7 @@ Unicode true
 Name "简易码 ${WEASEL_VERSION}"
 
 ; The file to write
-OutFile "archives\简易码安装程序-${PRODUCT_VERSION}.exe"
+OutFile "archives\jianyi-${PRODUCT_VERSION}-installer.exe"
 
 VIProductVersion "${WEASEL_VERSION}.${WEASEL_BUILD}"
 VIAddVersionKey /LANG=2052 "ProductName" "简易码"
@@ -179,6 +179,8 @@ call_uninstaller:
   Delete  "$R1\data\opencc\*.*"
   Delete  "$R1\data\*.*"
   Delete  "$R1\*.*"
+  Delete  "$R1\jianyi\*.*"
+  RMDir   "$R1\jianyi"
   RMDir   "$R1\data\opencc"
   RMDir   "$R1\data"
   RMDir   "$R1"
@@ -405,6 +407,8 @@ Section "Uninstall"
   Delete  "$INSTDIR\data\opencc\*.*"
   Delete  "$INSTDIR\data\*.*"
   Delete  "$INSTDIR\*.*"
+  Delete  "$INSTDIR\jianyi\*.*"
+  RMDir   "$INSTDIR\jianyi"
   RMDir  "$INSTDIR\data\opencc"
   RMDir  "$INSTDIR\data"
   RMDir  "$INSTDIR"
