@@ -1,0 +1,141 @@
+name: Build Jianyi Weasel
+
+on:
+  push:
+    branches:
+      - jianyi-brand
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-windows:
+    runs-on: windows-2022
+    env:
+      boost_version: 1.84.0
+      BOOST_ROOT: ${{ github.workspace }}\deps\boost_1_84_0
+      SDKVER: 10.0.19041.0
+      RELEASE_BUILD: "1"
+      WEASEL_BUILD: "1"
+    steps:
+      - name: Checkout source and submodules
+        uses: actions/checkout@v5
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Configure build environment
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Copy-Item env.vs2022.bat env.bat -Force
+
+      - name: Cache Boost
+        id: cache-boost
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.BOOST_ROOT }}
+          key: ${{ runner.os }}-boost-${{ env.boost_version }}
+
+      - name: Install Boost
+        if: steps.cache-boost.outputs.cache-hit != 'true'
+        shell: bash
+        run: ./install_boost.bat
+
+      - name: Select MSVC environment
+        uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: x64
+          sdk: ${{ env.SDKVER }}
+
+      - name: Cache bundled WinSparkle
+        id: cache-winsparkle
+        uses: actions/cache@v5
+        with:
+          path: |
+            ${{ github.workspace }}\winsparkle\x64\Release\WinSparkle.dll
+            ${{ github.workspace }}\winsparkle\x64\Release\WinSparkle.lib
+            ${{ github.workspace }}\winsparkle\Release\WinSparkle.dll
+            ${{ github.workspace }}\winsparkle\Release\WinSparkle.lib
+          key: ${{ runner.os }}-winsparkle-v0.9.2-bundled
+
+      - name: Build bundled WinSparkle
+        if: steps.cache-winsparkle.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Test-Path winsparkle) { Remove-Item -Recurse -Force winsparkle }
+          git clone https://github.com/vslavik/winsparkle.git -b v0.9.2 --depth 1
+          Push-Location winsparkle
+          try {
+            git submodule update --init --recursive
+            Copy-Item ..\bundled_winsparkle.patch . -Force
+            git apply bundled_winsparkle.patch
+            nuget restore
+            msbuild -m -t:Build -p:Configuration=Release -p:Platform=x64 WinSparkle.sln
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            msbuild -m -t:Build -p:Configuration=Release -p:Platform=Win32 WinSparkle.sln
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally {
+            Pop-Location
+          }
+          Copy-Item .\winsparkle\x64\Release\WinSparkle.dll .\output\ -Force
+          Copy-Item .\winsparkle\x64\Release\WinSparkle.lib .\lib64\ -Force
+          Copy-Item .\winsparkle\Release\WinSparkle.dll .\output\Win32\ -Force
+          Copy-Item .\winsparkle\Release\WinSparkle.lib .\lib\ -Force
+
+      - name: Get prebuilt librime
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\get-rime.ps1 -use dev
+
+      - name: Build Rime data
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\build.bat data
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Add Jianyi scheme payload
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if (Test-Path jianyi) {
+            New-Item -ItemType Directory -Path output\jianyi -Force | Out-Null
+            Copy-Item jianyi\jianyi.schema.yaml output\data\ -Force
+            Copy-Item jianyi\jianyi.dict.yaml output\data\ -Force
+            Copy-Item jianyi\default.custom.yaml output\jianyi\ -Force
+            Copy-Item jianyi\jianyi-setup.ps1 output\jianyi\ -Force
+            if (Test-Path jianyi\README-Jianyi.txt) {
+              Copy-Item jianyi\README-Jianyi.txt output\README.txt -Force
+            }
+          }
+
+      - name: Build Weasel and installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          .\build.bat installer
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Collect installer checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-ChildItem output\archives -Filter *.exe | ForEach-Object {
+            $hash = Get-FileHash -Algorithm SHA256 -LiteralPath $_.FullName
+            "$($hash.Hash.ToLower())  $($_.Name)"
+          } | Set-Content output\archives\SHA256SUMS.txt -Encoding ASCII
+          Get-Content output\archives\SHA256SUMS.txt
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v6
+        with:
+          name: jianyi-weasel-build
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            output/archives/*.exe
+            output/archives/SHA256SUMS.txt
