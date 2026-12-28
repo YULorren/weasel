@@ -290,6 +290,7 @@ program_files:
 
   File "WeaselSetup.exe"
   File "WeaselLanguageProfile.ps1"
+  SetOutPath $INSTDIR\jianyi
   File "jianyi\default.custom.yaml"
   File "jianyi\jianyi-setup.ps1"
   ; shared data files

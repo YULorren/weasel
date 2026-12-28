@@ -1,0 +1,3 @@
+# Keep the Jianyi Rime data byte-for-byte stable across Windows checkouts.
+/jianyi/*.yaml text eol=lf
+/jianyi/*.txt text eol=lf
