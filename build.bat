@@ -294,6 +294,15 @@ rem ---------------------------------------------------------------------------
   set WSLENV=plum_dir:rime_dir
   bash plum/rime-install %WEASEL_BUNDLED_RECIPES%
   if errorlevel 1 goto error
+  if exist "%WEASEL_ROOT%\jianyi\jianyi.schema.yaml" (
+    copy /Y "%WEASEL_ROOT%\jianyi\jianyi.schema.yaml" output\data\ >nul
+    copy /Y "%WEASEL_ROOT%\jianyi\jianyi.dict.yaml" output\data\ >nul
+    if not exist output\jianyi mkdir output\jianyi
+    copy /Y "%WEASEL_ROOT%\jianyi\default.custom.yaml" output\jianyi\ >nul
+    copy /Y "%WEASEL_ROOT%\jianyi\jianyi-setup.ps1" output\jianyi\ >nul
+    copy /Y "%WEASEL_ROOT%\jianyi\README-Jianyi.txt" output\README.txt >nul
+  )
+  if errorlevel 1 goto error
   exit /b
 
 rem ---------------------------------------------------------------------------

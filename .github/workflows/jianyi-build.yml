@@ -98,21 +98,6 @@ jobs:
           .\build.bat data
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Add Jianyi scheme payload
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          if (Test-Path jianyi) {
-            New-Item -ItemType Directory -Path output\jianyi -Force | Out-Null
-            Copy-Item jianyi\jianyi.schema.yaml output\data\ -Force
-            Copy-Item jianyi\jianyi.dict.yaml output\data\ -Force
-            Copy-Item jianyi\default.custom.yaml output\jianyi\ -Force
-            Copy-Item jianyi\jianyi-setup.ps1 output\jianyi\ -Force
-            if (Test-Path jianyi\README-Jianyi.txt) {
-              Copy-Item jianyi\README-Jianyi.txt output\README.txt -Force
-            }
-          }
-
       - name: Build Weasel and installer
         shell: pwsh
         run: |

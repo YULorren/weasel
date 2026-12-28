@@ -1,0 +1,69 @@
+# Rime schema settings
+# encoding: utf-8
+
+schema:
+  schema_id: jianyi
+  name: 简易码
+  version: "0.1"
+  author:
+    - 简易码资料迁移 Demo
+  description: |
+    由简易码旧文本码表转换。核心单字编码为拼音首字母、首笔形码、末笔形码。
+
+switches:
+  - name: ascii_mode
+    reset: 0
+    states: [ 中文, 西文 ]
+    abbrev: [ 中, A ]
+  - name: full_shape
+    states: [ 半角, 全角 ]
+
+engine:
+  processors:
+    - ascii_composer
+    - recognizer
+    - key_binder
+    - speller
+    - punctuator
+    - selector
+    - navigator
+    - express_editor
+  segmentors:
+    - ascii_segmentor
+    - matcher
+    - abc_segmentor
+    - punct_segmentor
+    - fallback_segmentor
+  translators:
+    - punct_translator
+    - table_translator
+  filters:
+    - uniquifier
+
+speller:
+  alphabet: "abcdefghijklmnopqrstuvwxyz"
+  max_code_length: 3
+  auto_select: false
+  auto_clear: max_length
+
+translator:
+  dictionary: jianyi
+  enable_completion: false
+  enable_sentence: false
+  enable_user_dict: false
+  max_phrase_length: 20
+  spelling_hints: 3
+
+menu:
+  page_size: 9
+
+punctuator:
+  import_preset: default
+
+key_binder:
+  import_preset: default
+
+recognizer:
+  import_preset: default
+  patterns:
+    punct: "^/([0-9]0?|[A-Za-z]+)$"

@@ -1,4 +1,4 @@
-﻿; weasel installation script
+; weasel installation script
 !include FileFunc.nsh
 !include LogicLib.nsh
 !include MUI2.nsh
@@ -22,17 +22,17 @@ Unicode true
 !define REG_UNINST_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Weasel"
 
 ; The name of the installer
-Name "小狼毫 ${WEASEL_VERSION}"
+Name "简易码 ${WEASEL_VERSION}"
 
 ; The file to write
-OutFile "archives\weasel-${PRODUCT_VERSION}-installer.exe"
+OutFile "archives\简易码安装程序-${PRODUCT_VERSION}.exe"
 
 VIProductVersion "${WEASEL_VERSION}.${WEASEL_BUILD}"
-VIAddVersionKey /LANG=2052 "ProductName" "小狼毫"
+VIAddVersionKey /LANG=2052 "ProductName" "简易码"
 VIAddVersionKey /LANG=2052 "Comments" "Powered by RIME | 中州韻輸入法引擎"
 VIAddVersionKey /LANG=2052 "CompanyName" "式恕堂"
 VIAddVersionKey /LANG=2052 "LegalCopyright" "Copyleft RIME Developers"
-VIAddVersionKey /LANG=2052 "FileDescription" "小狼毫輸入法"
+VIAddVersionKey /LANG=2052 "FileDescription" "简易码輸入法"
 VIAddVersionKey /LANG=2052 "FileVersion" "${WEASEL_VERSION}"
 
 !define MUI_ICON ..\resource\weasel.ico
@@ -60,53 +60,53 @@ RequestExecutionLevel admin
 ; Languages
 
 !insertmacro MUI_LANGUAGE "TradChinese"
-LangString DISPLAYNAME ${LANG_TRADCHINESE} "小狼毫輸入法"
-LangString LNKFORMANUAL ${LANG_TRADCHINESE} "【小狼毫】說明書"
-LangString LNKFORSETTING ${LANG_TRADCHINESE} "【小狼毫】輸入法設定"
-LangString LNKFORDICT ${LANG_TRADCHINESE} "【小狼毫】用戶詞典管理"
-LangString LNKFORSYNC ${LANG_TRADCHINESE} "【小狼毫】用戶資料同步"
-LangString LNKFORDEPLOY ${LANG_TRADCHINESE} "【小狼毫】重新部署"
-LangString LNKFORSERVER ${LANG_TRADCHINESE} "小狼毫算法服務"
-LangString LNKFORUSERFOLDER ${LANG_TRADCHINESE} "【小狼毫】用戶文件夾"
-LangString LNKFORAPPFOLDER ${LANG_TRADCHINESE} "【小狼毫】程序文件夾"
-LangString LNKFORUPDATER ${LANG_TRADCHINESE} "【小狼毫】檢查新版本"
-LangString LNKFORSETUP ${LANG_TRADCHINESE} "【小狼毫】安裝選項"
-LangString LNKFORUNINSTALL ${LANG_TRADCHINESE} "卸載小狼毫"
-LangString CONFIRMATION ${LANG_TRADCHINESE} "安裝前，請先卸載舊版本的小狼毫。$\n$\n按下「確定」移除舊版本，按下「取消」放棄本次安裝。"
+LangString DISPLAYNAME ${LANG_TRADCHINESE} "简易码"
+LangString LNKFORMANUAL ${LANG_TRADCHINESE} "【简易码】說明書"
+LangString LNKFORSETTING ${LANG_TRADCHINESE} "【简易码】輸入法設定"
+LangString LNKFORDICT ${LANG_TRADCHINESE} "【简易码】用戶詞典管理"
+LangString LNKFORSYNC ${LANG_TRADCHINESE} "【简易码】用戶資料同步"
+LangString LNKFORDEPLOY ${LANG_TRADCHINESE} "【简易码】重新部署"
+LangString LNKFORSERVER ${LANG_TRADCHINESE} "简易码算法服務"
+LangString LNKFORUSERFOLDER ${LANG_TRADCHINESE} "【简易码】用戶文件夾"
+LangString LNKFORAPPFOLDER ${LANG_TRADCHINESE} "【简易码】程序文件夾"
+LangString LNKFORUPDATER ${LANG_TRADCHINESE} "【简易码】檢查新版本"
+LangString LNKFORSETUP ${LANG_TRADCHINESE} "【简易码】安裝選項"
+LangString LNKFORUNINSTALL ${LANG_TRADCHINESE} "卸載简易码"
+LangString CONFIRMATION ${LANG_TRADCHINESE} "安裝前，請先卸載舊版本的简易码。$\n$\n按下「確定」移除舊版本，按下「取消」放棄本次安裝。"
 LangString SYSTEMVERSIONNOTOK ${LANG_TRADCHINESE} "您的系统不被支持，最低系統要求:Windows 8.1!"
 LangString AUTOCHKUPDATE ${LANG_TRADCHINESE} "自動檢查版本更新？"
 
 !insertmacro MUI_LANGUAGE "SimpChinese"
-LangString DISPLAYNAME ${LANG_SIMPCHINESE} "小狼毫输入法"
-LangString LNKFORMANUAL ${LANG_SIMPCHINESE} "【小狼毫】说明书"
-LangString LNKFORSETTING ${LANG_SIMPCHINESE} "【小狼毫】输入法设定"
-LangString LNKFORDICT ${LANG_SIMPCHINESE} "【小狼毫】用户词典管理"
-LangString LNKFORSYNC ${LANG_SIMPCHINESE} "【小狼毫】用户资料同步"
-LangString LNKFORDEPLOY ${LANG_SIMPCHINESE} "【小狼毫】重新部署"
-LangString LNKFORSERVER ${LANG_SIMPCHINESE} "小狼毫算法服务"
-LangString LNKFORUSERFOLDER ${LANG_SIMPCHINESE} "【小狼毫】用户文件夹"
-LangString LNKFORAPPFOLDER ${LANG_SIMPCHINESE} "【小狼毫】程序文件夹"
-LangString LNKFORUPDATER ${LANG_SIMPCHINESE} "【小狼毫】检查新版本"
-LangString LNKFORSETUP ${LANG_SIMPCHINESE} "【小狼毫】安装选项"
-LangString LNKFORUNINSTALL ${LANG_SIMPCHINESE} "卸载小狼毫"
-LangString CONFIRMATION ${LANG_SIMPCHINESE} '安装前，请先卸载旧版本的小狼毫。$\n$\n点击 "确定" 移除旧版本，或点击 "取消" 放弃本次安装。'
+LangString DISPLAYNAME ${LANG_SIMPCHINESE} "简易码"
+LangString LNKFORMANUAL ${LANG_SIMPCHINESE} "【简易码】说明书"
+LangString LNKFORSETTING ${LANG_SIMPCHINESE} "【简易码】输入法设定"
+LangString LNKFORDICT ${LANG_SIMPCHINESE} "【简易码】用户词典管理"
+LangString LNKFORSYNC ${LANG_SIMPCHINESE} "【简易码】用户资料同步"
+LangString LNKFORDEPLOY ${LANG_SIMPCHINESE} "【简易码】重新部署"
+LangString LNKFORSERVER ${LANG_SIMPCHINESE} "简易码算法服务"
+LangString LNKFORUSERFOLDER ${LANG_SIMPCHINESE} "【简易码】用户文件夹"
+LangString LNKFORAPPFOLDER ${LANG_SIMPCHINESE} "【简易码】程序文件夹"
+LangString LNKFORUPDATER ${LANG_SIMPCHINESE} "【简易码】检查新版本"
+LangString LNKFORSETUP ${LANG_SIMPCHINESE} "【简易码】安装选项"
+LangString LNKFORUNINSTALL ${LANG_SIMPCHINESE} "卸载简易码"
+LangString CONFIRMATION ${LANG_SIMPCHINESE} '安装前，请先卸载旧版本的简易码。$\n$\n点击 "确定" 移除旧版本，或点击 "取消" 放弃本次安装。'
 LangString SYSTEMVERSIONNOTOK ${LANG_SIMPCHINESE} "您的系統不被支持，最低系统要求:Windows 8.1!"
 LangString AUTOCHKUPDATE ${LANG_SIMPCHINESE} "自动检查版本更新？"
 
 !insertmacro MUI_LANGUAGE "English"
-LangString DISPLAYNAME ${LANG_ENGLISH} "Weasel"
-LangString LNKFORMANUAL ${LANG_ENGLISH} "Weasel Manual"
-LangString LNKFORSETTING ${LANG_ENGLISH} "Weasel Settings"
-LangString LNKFORDICT ${LANG_ENGLISH} "Weasel Dictionary Manager"
-LangString LNKFORSYNC ${LANG_ENGLISH} "Weasel Sync User Profile"
-LangString LNKFORDEPLOY ${LANG_ENGLISH} "Weasel Deploy"
-LangString LNKFORSERVER ${LANG_ENGLISH} "Weasel Server"
-LangString LNKFORUSERFOLDER ${LANG_ENGLISH} "Weasel User Folder"
-LangString LNKFORAPPFOLDER ${LANG_ENGLISH} "Weasel App Folder"
-LangString LNKFORUPDATER ${LANG_ENGLISH} "Weasel Check for Updates"
-LangString LNKFORSETUP ${LANG_ENGLISH} "Weasel Installation Preference"
-LangString LNKFORUNINSTALL ${LANG_ENGLISH} "Uninstall Weasel"
-LangString CONFIRMATION ${LANG_ENGLISH} "Before installation, please uninstall the old version of Weasel.$\n$\nPress 'OK' to remove the old version, or 'Cancel' to abort installation."
+LangString DISPLAYNAME ${LANG_ENGLISH} "Jianyi"
+LangString LNKFORMANUAL ${LANG_ENGLISH} "Jianyi Manual"
+LangString LNKFORSETTING ${LANG_ENGLISH} "Jianyi Settings"
+LangString LNKFORDICT ${LANG_ENGLISH} "Jianyi Dictionary Manager"
+LangString LNKFORSYNC ${LANG_ENGLISH} "Jianyi Sync User Profile"
+LangString LNKFORDEPLOY ${LANG_ENGLISH} "Jianyi Deploy"
+LangString LNKFORSERVER ${LANG_ENGLISH} "Jianyi Service"
+LangString LNKFORUSERFOLDER ${LANG_ENGLISH} "Jianyi User Folder"
+LangString LNKFORAPPFOLDER ${LANG_ENGLISH} "Jianyi App Folder"
+LangString LNKFORUPDATER ${LANG_ENGLISH} "Jianyi Check for Updates"
+LangString LNKFORSETUP ${LANG_ENGLISH} "Jianyi Installation Preference"
+LangString LNKFORUNINSTALL ${LANG_ENGLISH} "Uninstall Jianyi"
+LangString CONFIRMATION ${LANG_ENGLISH} "Before installation, please uninstall the old version of Jianyi.$\n$\nPress 'OK' to remove the old version, or 'Cancel' to abort installation."
 LangString SYSTEMVERSIONNOTOK ${LANG_ENGLISH} "Your system not supported, minimium system required: Windows 8.1!"
 LangString AUTOCHKUPDATE ${LANG_ENGLISH} "Automatically check for updates?"
 
@@ -185,6 +185,13 @@ call_uninstaller:
   SetShellVarContext all
   Delete  "$SMPROGRAMS\$(DISPLAYNAME)\*.*"
   RMDir  "$SMPROGRAMS\$(DISPLAYNAME)"
+  Delete "$DESKTOP\简易码.lnk"
+  Delete "$SMPROGRAMS\小狼毫输入法\*.*"
+  RMDir "$SMPROGRAMS\小狼毫输入法"
+  Delete "$SMPROGRAMS\小狼毫輸入法\*.*"
+  RMDir "$SMPROGRAMS\小狼毫輸入法"
+  Delete "$SMPROGRAMS\Weasel\*.*"
+  RMDir "$SMPROGRAMS\Weasel"
   ; Prompt reboot
   SetRebootFlag true
   Sleep 800
@@ -281,6 +288,8 @@ program_files:
 
   File "WeaselSetup.exe"
   File "WeaselLanguageProfile.ps1"
+  File "jianyi\default.custom.yaml"
+  File "jianyi\jianyi-setup.ps1"
   ; shared data files
   SetOutPath $INSTDIR\data
   File "data\*.yaml"
@@ -318,14 +327,16 @@ program_files:
   WriteRegDWORD HKLM "${REG_UNINST_KEY}" "NoRepair" 1
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
-  ; run as user...
-  IfSilent deploy_silently
-  ExecWait "$INSTDIR\WeaselDeployer.exe /install"
-  GoTo deploy_done
-
-  deploy_silently:
-  ExecWait "$INSTDIR\WeaselDeployer.exe /deploy"
-  deploy_done:
+  ; Write the dedicated Jianyi profile before deploying. The helper backs up
+  ; the original Rime YAML files on first install and can restore them on uninstall.
+  ExecWait 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\jianyi\jianyi-setup.ps1" -Action Install' $R3
+  ${If} $R3 != 0
+    MessageBox MB_ICONSTOP "简易码配置写入失败（错误码 $R3）。"
+  ${EndIf}
+  ExecWait '"$INSTDIR\WeaselDeployer.exe" /deploy' $R3
+  ${If} $R3 != 0
+    MessageBox MB_ICONSTOP "简易码部署失败（错误码 $R3）。"
+  ${EndIf}
 
   ; don't redirect on 64 bit system for auto run setting
   ${If} ${IsNativeARM64}
@@ -338,15 +349,8 @@ program_files:
   ; Start WeaselServer
   Exec "$INSTDIR\WeaselServer.exe"
 
-  ; option CheckForUpdates
-  IfSilent DisableAutoCheckUpdate
-  MessageBox MB_YESNO|MB_ICONINFORMATION "$(AUTOCHKUPDATE)" IDYES EnableAutoCheckUpdate
-  DisableAutoCheckUpdate:
+  ; Never auto-update this fork from the upstream Weasel channel.
   WriteRegStr HKCU "Software\Rime\Weasel\Updates" "CheckForUpdates" "0"
-  GoTo end
-  EnableAutoCheckUpdate:
-  WriteRegStr HKCU "Software\Rime\Weasel\Updates" "CheckForUpdates" "1"
-  end:
 
   ; Prompt reboot
   StrCmp $0 "Upgrade" 0 +2
@@ -366,9 +370,9 @@ Section "Start Menu Shortcuts"
   CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORSERVER).lnk" "$INSTDIR\WeaselServer.exe" "" "$INSTDIR\WeaselServer.exe" 0
   CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORUSERFOLDER).lnk" "$INSTDIR\WeaselServer.exe" "/userdir" "$SYSDIR\shell32.dll" 126
   CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORAPPFOLDER).lnk" "$INSTDIR\WeaselServer.exe" "/weaseldir" "$SYSDIR\shell32.dll" 19
-  CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORUPDATER).lnk" "$INSTDIR\WeaselServer.exe" "/update" "$SYSDIR\shell32.dll" 13
   CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORSETUP).lnk" "$INSTDIR\WeaselSetup.exe" "" "$SYSDIR\shell32.dll" 162
   CreateShortCut "$SMPROGRAMS\$(DISPLAYNAME)\$(LNKFORUNINSTALL).lnk" "$INSTDIR\uninstall.exe" "" "$INSTDIR\uninstall.exe" 0
+  CreateShortCut "$DESKTOP\简易码.lnk" "$INSTDIR\README.txt" "" "$INSTDIR\WeaselServer.exe" 0
 
 SectionEnd
 
@@ -379,6 +383,9 @@ SectionEnd
 Section "Uninstall"
 
   ExecWait '"$INSTDIR\WeaselServer.exe" /quit'
+
+  ; Restore the user's pre-install Rime configuration before removing the helper.
+  ExecWait 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$INSTDIR\jianyi\jianyi-setup.ps1" -Action Restore'
 
   ExecWait '"$INSTDIR\WeaselSetup.exe" /u'
 
@@ -404,6 +411,7 @@ Section "Uninstall"
   SetShellVarContext all
   Delete  "$SMPROGRAMS\$(DISPLAYNAME)\*.*"
   RMDir  "$SMPROGRAMS\$(DISPLAYNAME)"
+  Delete "$DESKTOP\简易码.lnk"
 
   ; Prompt reboot
   SetRebootFlag true

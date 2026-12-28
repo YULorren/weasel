@@ -1,4 +1,29 @@
-﻿【小狼毫】輸入法
+# 简易码（Weasel 0.18.0 修改版）
+
+本仓库是 [rime/weasel](https://github.com/rime/weasel) `0.18.0` 的 GPLv3 修改版，
+保留 Rime 引擎、TSF 注册标识和内部可执行文件名，只做面向“简易码”的最小品牌修改。
+
+- 输入法注册名、托盘/设置窗口标题、版本信息、安装器和快捷方式显示“简易码”；
+- 使用新的“简易码”图标；
+- 随安装包部署 `jianyi` 方案，安装后方案列表只保留“简易码”；
+- 停用指向官方小狼毫的自动更新入口，避免品牌版被上游版本替换；
+- 安装时备份原有 Rime YAML 配置，卸载时恢复 `default.custom.yaml`。
+
+源码修改来自 `rime/weasel` 标签 `0.18.0`（提交
+`4a21139c6cbd7157da36e404369e9ab596b931e6`）。许可证和上游版权信息见
+[LICENSE.txt](LICENSE.txt)。
+
+## 构建
+
+推送到 `jianyi-brand` 分支或手动运行 GitHub Actions 的
+`Build Jianyi Weasel` 工作流，在 Windows runner 上编译并上传安装包 artifact。
+本机不要求安装 Visual Studio/MFC/ATL。
+
+---
+
+以下为上游 README 原文：
+
+【小狼毫】輸入法
 ================
 
 基於 中州韻輸入法引擎／Rime Input Method Engine 等開源技術
